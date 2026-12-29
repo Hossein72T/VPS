@@ -1,0 +1,249 @@
+=== META ===
+Tue Dec 29 11:07:31 UTC 2026
+clubiyo
+Linux clubiyo 7.0.0-30-generic #30-Ubuntu SMP PREEMPT_DYNAMIC Fri Jul 31 18:22:54 UTC 2026 x86_64 GNU/Linux
+=== DOCKER PS -A ===
+CONTAINER ID   NAMES                   IMAGE                                            STATUS                    PORTS
+1024d9c90259   bodylab_frontend        ghcr.io/gamco1395/bodylab-frontend:latest        Up 21 hours               80/tcp
+5a618ffb2c50   bodylab_helper          ghcr.io/gamco1395/bodylab-helper:latest          Up 21 hours               80/tcp
+7bc2f9ecb94d   bodylab_backend         ghcr.io/gamco1395/bodylab-backend:latest         Up 21 hours (healthy)     8080/tcp
+53723d06e140   bodylab_umami           ghcr.io/umami-software/umami:postgresql-latest   Up 3 days (healthy)       3000/tcp
+c23a0fed0efc   bodylab_umami_db_init   postgres:17-alpine                               Exited (0) 21 hours ago   
+ee16eccc5976   bodylab_emqx            emqx/emqx:5.8.6                                  Up 4 days (healthy)       4370/tcp, 5369/tcp, 0.0.0.0:1883->1883/tcp, [::]:1883->1883/tcp, 127.0.0.1:8083->8083/tcp, 0.0.0.0:8883->8883/tcp, [::]:8883->8883/tcp, 8084/tcp, 127.0.0.1:18083->18083/tcp
+2fcceb1285cb   bodylab_postgres        postgres:17-alpine                               Up 10 days (healthy)      5432/tcp
+e7b2019e475f   bodylab_nginx           nginx:alpine                                     Up 21 hours               127.0.0.1:8088->80/tcp
+2ca030e6415f   bodylab_redis           redis:7-alpine                                   Up 2 weeks (healthy)      6379/tcp
+=== DOCKER INSPECT START TIMES ===
+/bodylab_frontend started=2026-12-28T14:07:43.892405208Z restarts=0 status=running
+/bodylab_helper started=2026-12-28T14:07:43.904646363Z restarts=0 status=running
+/bodylab_backend started=2026-12-28T14:07:43.108390357Z restarts=0 status=running
+/bodylab_umami started=2026-12-25T21:35:26.507930653Z restarts=0 status=running
+/bodylab_umami_db_init started=2026-12-28T14:07:43.118834077Z restarts=0 status=exited
+/bodylab_emqx started=2026-12-24T16:12:32.2106685Z restarts=0 status=running
+/bodylab_postgres started=2026-12-18T21:41:42.020153836Z restarts=0 status=running
+/bodylab_nginx started=2026-12-28T14:07:46.023741156Z restarts=0 status=running
+/bodylab_redis started=2026-12-09T23:46:23.623618135Z restarts=0 status=running
+=== LISTENING PORTS ===
+Netid State  Recv-Q Send-Q       Local Address:Port  Peer Address:PortProcess                                                       
+udp   UNCONN 0      0               127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=3844796,fd=19))                
+udp   UNCONN 0      0            127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=3844796,fd=17))                
+udp   UNCONN 0      0      37.152.181.118%eth0:68         0.0.0.0:*    users:(("systemd-network",pid=3844858,fd=34))                
+udp   UNCONN 0      0                127.0.0.1:323        0.0.0.0:*    users:(("chronyd",pid=3844801,fd=4))                         
+udp   UNCONN 0      0                    [::1]:323           [::]:*    users:(("chronyd",pid=3844801,fd=5))                         
+tcp   LISTEN 0      4096               0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=3844768,fd=3),("systemd",pid=1,fd=229))   
+tcp   LISTEN 0      511                0.0.0.0:80         0.0.0.0:*    users:(("nginx",pid=3845222,fd=5),("nginx",pid=3845221,fd=5))
+tcp   LISTEN 0      4096             127.0.0.1:43175      0.0.0.0:*    users:(("containerd",pid=3844733,fd=35))                     
+tcp   LISTEN 0      511                0.0.0.0:443        0.0.0.0:*    users:(("nginx",pid=3845222,fd=6),("nginx",pid=3845221,fd=6))
+tcp   LISTEN 0      4096         127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=3844796,fd=18))                
+tcp   LISTEN 0      4096            127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=3844796,fd=20))                
+tcp   LISTEN 0      4096               0.0.0.0:8883       0.0.0.0:*    users:(("docker-proxy",pid=3097684,fd=7))                    
+tcp   LISTEN 0      4096             127.0.0.1:18083      0.0.0.0:*    users:(("docker-proxy",pid=3097705,fd=7))                    
+tcp   LISTEN 0      4096               0.0.0.0:1883       0.0.0.0:*    users:(("docker-proxy",pid=3097653,fd=7))                    
+tcp   LISTEN 0      4096             127.0.0.1:8088       0.0.0.0:*    users:(("docker-proxy",pid=4007022,fd=7))                    
+tcp   LISTEN 0      4096             127.0.0.1:8083       0.0.0.0:*    users:(("docker-proxy",pid=3097672,fd=7))                    
+tcp   LISTEN 0      4096                  [::]:22            [::]:*    users:(("sshd",pid=3844768,fd=4),("systemd",pid=1,fd=230))   
+tcp   LISTEN 0      4096                  [::]:8883          [::]:*    users:(("docker-proxy",pid=3097688,fd=7))                    
+tcp   LISTEN 0      4096                  [::]:1883          [::]:*    users:(("docker-proxy",pid=3097657,fd=7))                    
+=== UFW STATUS ===
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] OpenSSH                    ALLOW IN    Anywhere                  
+[ 2] Nginx Full                 ALLOW IN    Anywhere                  
+[ 3] 1883/tcp                   ALLOW IN    Anywhere                   # EMQX MQTT TCP
+[ 4] 8883/tcp                   ALLOW IN    Anywhere                   # EMQX MQTT TLS
+[ 5] OpenSSH (v6)               ALLOW IN    Anywhere (v6)             
+[ 6] Nginx Full (v6)            ALLOW IN    Anywhere (v6)             
+[ 7] 1883/tcp (v6)              ALLOW IN    Anywhere (v6)              # EMQX MQTT TCP
+[ 8] 8883/tcp (v6)              ALLOW IN    Anywhere (v6)              # EMQX MQTT TLS
+
+=== SYSTEMD RUNNING ===
+  UNIT                        LOAD   ACTIVE SUB     DESCRIPTION
+  acpid.service               loaded active running ACPI event daemon
+  chrony.service              loaded active running chrony, an NTP client/server
+  containerd.service          loaded active running containerd container runtime
+  cron.service                loaded active running Regular background program processing daemon
+  dbus.service                loaded active running D-Bus System Message Bus
+  docker.service              loaded active running Docker Application Container Engine
+  fwupd.service               loaded active running Firmware update daemon
+  getty@tty1.service          loaded active running Getty on tty1
+  ModemManager.service        loaded active running Modem Manager
+  multipathd.service          loaded active running Device-Mapper Multipath Device Controller
+  networkd-dispatcher.service loaded active running Dispatcher daemon for systemd-networkd
+  nginx.service               loaded active running A high performance web server and a reverse proxy server
+  polkit.service              loaded active running Authorization Manager
+  qemu-guest-agent.service    loaded active running QEMU Guest Agent
+  rsyslog.service             loaded active running System Logging Service
+  serial-getty@ttyS0.service  loaded active running Serial Getty on ttyS0
+  ssh.service                 loaded active running OpenBSD Secure Shell server
+  systemd-journald.service    loaded active running Journal Service
+  systemd-logind.service      loaded active running User Login Management
+  systemd-networkd.service    loaded active running Network Management
+  systemd-resolved.service    loaded active running Network Name Resolution
+  systemd-udevd.service       loaded active running Rule-based Manager for Device Events and Files
+  tuned.service               loaded active running Dynamic System Tuning Daemon
+  udisks2.service             loaded active running Disk Manager
+  unattended-upgrades.service loaded active running Unattended Upgrades Shutdown
+  user@0.service              loaded active running User Manager for UID 0
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+26 loaded units listed.
+=== RESOURCES ===
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       756Mi        89Mi        63Mi       1.3Gi       1.2Gi
+Swap:          2.0Gi       534Mi       1.5Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda3        23G   11G   12G  48% /
+/dev/vda1       549M  192K  549M   1% /boot/efi
+overlay          23G   11G   12G  48% /var/lib/docker/rootfs/overlayfs/2ca030e6415f311ff9b65ca29f41c28159c2eea891da477a1d16793b11c71f65
+overlay          23G   11G   12G  48% /var/lib/docker/rootfs/overlayfs/2fcceb1285cbd01e5bb3bbaae8f533124c98de6c9e61c8617b13332c788ebc70
+overlay          23G   11G   12G  48% /var/lib/docker/rootfs/overlayfs/e7b2019e475f849e2a1dd3dadc468df77dea4af2cae9ab9eefde61e9e6035ab8
+overlay          23G   11G   12G  48% /var/lib/docker/rootfs/overlayfs/ee16eccc5976c4781200c2befa24b1a7ba22deef0e34a4109afec66b7d810cf2
+overlay          23G   11G   12G  48% /var/lib/docker/rootfs/overlayfs/53723d06e1401008ab0672d0692c41104ce0db3dd3946c685e5c354bb8020866
+overlay          23G   11G   12G  48% /var/lib/docker/rootfs/overlayfs/7bc2f9ecb94df5c404f75b90d70eea1cd4aa6dd1739fec08f359b9e3ea0e8cb0
+overlay          23G   11G   12G  48% /var/lib/docker/rootfs/overlayfs/1024d9c90259842aa2e1cddb9a253f03bed093118768cea2707def20e6ff853e
+overlay          23G   11G   12G  48% /var/lib/docker/rootfs/overlayfs/5a618ffb2c50f020bd4fd120b1c167a2a5bfe3075e685c6f55fe505f20a9b093
+=== SYSCTL ===
+net.ipv4.tcp_congestion_control = cubic
+net.core.default_qdisc = fq_codel
+=== NGINX SITES ===
+total 8
+drwxr-xr-x 2 root root 4096 Dec 24 16:12 .
+drwxr-xr-x 8 root root 4096 Dec 15 06:15 ..
+lrwxrwxrwx 1 root root   37 Dec  9 23:45 clubiyo.ir -> /etc/nginx/sites-available/clubiyo.ir
+lrwxrwxrwx 1 root root   42 Dec 24 16:12 emqx.clubiyo.ir -> /etc/nginx/sites-available/emqx.clubiyo.ir
+--- FILE: /etc/nginx/sites-enabled/clubiyo.ir ---
+# --- HTTP (Port 80) ---
+server {
+    listen 80;
+    server_name clubiyo.ir www.clubiyo.ir *.clubiyo.ir;
+
+    client_max_body_size 25m;
+
+    location / {
+        proxy_pass http://127.0.0.1:8088;
+        proxy_http_version 1.1;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+}
+
+# --- HTTPS (Port 443) ---
+server {
+    listen 443 ssl;
+    server_name clubiyo.ir www.clubiyo.ir *.clubiyo.ir;
+
+    ssl_certificate /etc/ssl/clubiyo/clubiyo.crt;
+    ssl_certificate_key /etc/ssl/clubiyo/clubiyo.key;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+
+    client_max_body_size 25m;
+
+    location / {
+        proxy_pass http://127.0.0.1:8088;
+        proxy_http_version 1.1;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+}
+--- FILE: /etc/nginx/sites-enabled/emqx.clubiyo.ir ---
+# --- EMQX Dashboard & WebSocket MQTT (emqx.clubiyo.ir) ---
+server {
+    listen 80;
+    server_name emqx.clubiyo.ir;
+
+    client_max_body_size 10m;
+
+    # MQTT over WebSocket
+    location /mqtt {
+        proxy_pass http://127.0.0.1:8083/mqtt;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+    }
+
+    # EMQX Dashboard UI & API
+    location / {
+        proxy_pass http://127.0.0.1:18083;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 120s;
+    }
+}
+
+server {
+    listen 443 ssl;
+    server_name emqx.clubiyo.ir;
+
+    ssl_certificate /etc/ssl/clubiyo/clubiyo.crt;
+    ssl_certificate_key /etc/ssl/clubiyo/clubiyo.key;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+
+    client_max_body_size 10m;
+
+    # MQTT over WebSocket (WSS)
+    location /mqtt {
+        proxy_pass http://127.0.0.1:8083/mqtt;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+    }
+
+    # EMQX Dashboard UI & API
+    location / {
+        proxy_pass http://127.0.0.1:18083;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 120s;
+    }
+}
+=== CHECK REALITY DEST CANDIDATES FROM ARVAN ===
+www.microsoft.com: code=200 http=2 ip=2.23.90.89 tcp=0.088416s tls=0.240970s
+www.apple.com: code=200 http=2 ip=184.24.145.53 tcp=0.086283s tls=0.162251s
+www.samsung.com: code=000 http=0 ip= tcp=0.000000s tls=0.000000s
+FAIL
+www.nvidia.com: code=000 http=0 ip= tcp=0.000000s tls=0.000000s
+FAIL
+dl.google.com: code=302 http=2 ip=192.178.41.7 tcp=0.091823s tls=0.194336s
+www.cloudflare.com: code=200 http=2 ip=104.16.124.96 tcp=0.059627s tls=0.123302s
+www.digikala.com: code=200 http=2 ip=185.188.104.12 tcp=0.016476s tls=0.034757s
